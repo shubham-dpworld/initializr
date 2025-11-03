@@ -79,6 +79,10 @@ public class Dependency extends MetadataElement implements Describable {
 
 	private List<String> facets = new ArrayList<>();
 
+	private List<DependencyVersion> availableVersions = new ArrayList<>();
+
+	private String defaultVersion;
+
 	private String groupId;
 
 	private String artifactId;
@@ -144,6 +148,24 @@ public class Dependency extends MetadataElement implements Describable {
 		this.starter = dependency.starter;
 		this.keywords.addAll(dependency.keywords);
 		this.links.addAll(dependency.links);
+		this.availableVersions.addAll(dependency.availableVersions);
+		this.defaultVersion = dependency.defaultVersion;
+	}
+
+	public List<DependencyVersion> getAvailableVersions() {
+		return this.availableVersions;
+	}
+
+	public void setAvailableVersions(List<DependencyVersion> availableVersions) {
+		this.availableVersions = availableVersions;
+	}
+
+	public String getDefaultVersion() {
+		return this.defaultVersion;
+	}
+
+	public void setDefaultVersion(String defaultVersion) {
+		this.defaultVersion = defaultVersion;
 	}
 
 	public void setScope(String scope) {
@@ -617,6 +639,53 @@ public class Dependency extends MetadataElement implements Describable {
 			mapping.bom = bom;
 			mapping.repository = repository;
 			return mapping;
+		}
+
+	}
+
+	public static class DependencyVersion {
+
+		private String id;
+
+		private String name;
+
+		private boolean defaultValue;
+
+		public DependencyVersion() {
+		}
+
+		public DependencyVersion(String id, String name, boolean defaultValue) {
+			this.id = id;
+			this.name = name;
+			this.defaultValue = defaultValue;
+		}
+
+		public String getId() {
+			return this.id;
+		}
+
+		public void setId(String id) {
+			this.id = id;
+		}
+
+		public String getName() {
+			return this.name;
+		}
+
+		public void setName(String name) {
+			this.name = name;
+		}
+
+		public boolean isDefault() {
+			return this.defaultValue;
+		}
+
+		public void setDefault(boolean defaultValue) {
+			this.defaultValue = defaultValue;
+		}
+
+		public void setDefaultValue(boolean defaultValue) {
+			this.defaultValue = defaultValue;
 		}
 
 	}

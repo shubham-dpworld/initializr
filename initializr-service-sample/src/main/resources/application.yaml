@@ -1,61 +1,104 @@
-initializr:
-  env:
-    kotlin:
-      default-version: "1.9.22"
-  group-id:
-    value: org.acme
-  dependencies:
-    - name: Web
-      content:
-        - name: Web
-          id: web
-          description: Servlet web application with Spring MVC and Tomcat
-  languages:
-    - name: Java
-      id: java
-      default: true
-    - name: Kotlin
-      id: kotlin
-      default: false
-    - name: Groovy
-      id: groovy
-      default: false
-  javaVersions:
-    - id: 17
-      default: true
-    - id: 11
-      default: false
-    - id: 1.8
-      name: 8
-      default: false
-  packagings:
-    - name: Jar
-      id: jar
-      default: true
-    - name: War
-      id: war
-      default: false
-  types:
-    - name: Maven Project
-      id: maven-project
-      description: Generate a Maven based project archive
-      tags:
-        build: maven
-        format: project
-      default: true
-      action: /starter.zip
-    - name: Gradle Project
-      id: gradle-project
-      description: Generate a Gradle based project archive
-      tags:
-        build: gradle
-        format: project
-      default: false
-      action: /starter.zip
-  configuration-file-formats:
-    - name: Properties
-      id: properties
-      default: true
-    - name: YAML
-      id: yaml
-      default: false
+# Internal application.yaml - Contains minimal/default configuration
+# External config will override these values
+
+spring:
+  application:
+    name: initializr-service-sample
+  # This tells Spring Boot to look for external config
+  # Environment variable CONFIG_PATH can override this
+  config:
+    additional-location: ${CONFIG_PATH:file:/Users/shubham.s/Desktop/initializer_config/application.properties}
+    import: optional:${spring.config.additional-location}
+
+# Enable actuator endpoints for refresh
+management:
+  endpoints:
+    web:
+      exposure:
+        include: refresh,health,info
+  endpoint:
+    refresh:
+      enabled: true
+
+#initializr:
+#  env:
+#    kotlin:
+#      default-version: "1.9.22"
+#  group-id:
+#    value: org.acme
+#  dependencies:
+#    - name: Web
+#      content:
+#        - name: Web
+#          id: web
+#          description: Servlet web application with Spring MVC and Tomcat
+#    - name: DPW
+#      content:
+#        - name: DPW Core
+#          id: dpw-core
+#          description: Internal DPW starter providing logging, tracing, and configuration defaults
+#          groupId: com.dpw
+#          artifactId: dpw-core-starter
+#          version: 1.0.0
+#        - name: DPW Observability
+#          id: dpw-observability
+#          description: Metrics and tracing integration for DPW microservices
+#          groupId: com.dpw
+#          artifactId: dpw-observability-starter
+#          version: 1.0.0
+#          content:
+#        - name: DPW Logging
+#          id: dpw-logging
+#          description: DPW internal logging starter
+#          groupId: com.dpw
+#          artifactId: dpw-logging-starter
+#          version: 0.0.1-SNAPSHOT
+#  languages:
+#    - name: Java
+#      id: java
+#      default: true
+#    - name: Kotlin
+#      id: kotlin
+#      default: false
+#    - name: Groovy
+#      id: groovy
+#      default: false
+#  javaVersions:
+#    - id: 17
+#      default: true
+#    - id: 11
+#      default: false
+#    - id: 1.8
+#      name: 8
+#      default: false
+#  packagings:
+#    - name: Jar
+#      id: jar
+#      default: true
+#    - name: War
+#      id: war
+#      default: false
+#  types:
+#    - name: Maven Project
+#      id: maven-project
+#      description: Generate a Maven based project archive
+#      tags:
+#        build: maven
+#        format: project
+#      default: true
+#      action: /starter.zip
+#    - name: Gradle Project
+#      id: gradle-project
+#      description: Generate a Gradle based project archive
+#      tags:
+#        build: gradle
+#        format: project
+#      default: false
+#      action: /starter.zip
+#  configuration-file-formats:
+#    - name: Properties
+#      id: properties
+#      default: true
+#    - name: YAML
+#      id: yaml
+#      default: false

@@ -52,6 +52,27 @@ import org.springframework.util.StringUtils;
 public class DefaultProjectRequestToDescriptionConverter
 		implements ProjectRequestToDescriptionConverter<ProjectRequest> {
 
+	private static class DependencyWithVersion {
+
+		final String id;
+
+		final String version;
+
+		DependencyWithVersion(String id, String version) {
+			this.id = id;
+			this.version = version;
+		}
+
+	}
+
+	private DependencyWithVersion parseDependencyId(String rawId) {
+		int colonIndex = rawId.indexOf(':');
+		if (colonIndex > 0) {
+			return new DependencyWithVersion(rawId.substring(0, colonIndex), rawId.substring(colonIndex + 1));
+		}
+		return new DependencyWithVersion(rawId, null);
+	}
+
 	private final ProjectRequestPlatformVersionTransformer platformVersionTransformer;
 
 	public DefaultProjectRequestToDescriptionConverter() {
@@ -175,10 +196,24 @@ public class DefaultProjectRequestToDescriptionConverter
 
 	private void validateDependencies(ProjectRequest request, InitializrMetadata metadata) {
 		List<String> dependencies = request.getDependencies();
-		dependencies.forEach((dep) -> {
-			Dependency dependency = metadata.getDependencies().get(dep);
+		dependencies.forEach((rawId) -> {
+			DependencyWithVersion depWithVersion = parseDependencyId(rawId);
+			Dependency dependency = metadata.getDependencies().get(depWithVersion.id);
+
 			if (dependency == null) {
-				throw new InvalidProjectRequestException("Unknown dependency '" + dep + "' check project metadata");
+				throw new InvalidProjectRequestException(
+						"Unknown dependency '" + depWithVersion.id + "' check project metadata");
+			}
+
+			// Validate version if specified
+			if (depWithVersion.version != null && !dependency.getAvailableVersions().isEmpty()) {
+				boolean versionExists = dependency.getAvailableVersions()
+					.stream()
+					.anyMatch(v -> v.getId().equals(depWithVersion.version));
+				if (!versionExists) {
+					throw new InvalidProjectRequestException("Unknown version '" + depWithVersion.version
+							+ "' for dependency '" + depWithVersion.id + "'");
+				}
 			}
 		});
 	}
@@ -209,9 +244,32 @@ public class DefaultProjectRequestToDescriptionConverter
 	private List<Dependency> getResolvedDependencies(ProjectRequest request, Version platformVersion,
 			InitializrMetadata metadata) {
 		List<String> depIds = request.getDependencies();
-		return depIds.stream().map((it) -> {
-			Dependency dependency = metadata.getDependencies().get(it);
-			return dependency.resolve(platformVersion);
+		return depIds.stream().map((rawId) -> {
+			DependencyWithVersion depWithVersion = parseDependencyId(rawId);
+			Dependency dependency = metadata.getDependencies().get(depWithVersion.id);
+
+			if (dependency == null) {
+				throw new InvalidProjectRequestException("Unknown dependency '" + depWithVersion.id + "'");
+			}
+
+			Dependency resolved = dependency.resolve(platformVersion);
+
+			// Override version if specified in request
+			if (depWithVersion.version != null) {
+				// Create a copy to avoid modifying cached metadata
+				resolved = new Dependency(resolved);
+				resolved.setVersion(depWithVersion.version);
+			}
+			else if (resolved.getDefaultVersion() != null) {
+				// Use default version from metadata if available and no version in
+				// dependency itself
+				if (resolved.getVersion() == null) {
+					resolved = new Dependency(resolved);
+					resolved.setVersion(resolved.getDefaultVersion());
+				}
+			}
+
+			return resolved;
 		}).collect(Collectors.toList());
 	}
 

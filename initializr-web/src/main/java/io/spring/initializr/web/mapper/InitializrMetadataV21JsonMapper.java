@@ -18,6 +18,7 @@ package io.spring.initializr.web.mapper;
 
 import java.util.List;
 
+import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import io.spring.initializr.generator.version.Version.Format;
 import io.spring.initializr.generator.version.VersionRange;
@@ -65,6 +66,23 @@ public class InitializrMetadataV21JsonMapper extends InitializrMetadataV2JsonMap
 		}
 		if (dependency.getLinks() != null && !dependency.getLinks().isEmpty()) {
 			content.set("_links", LinkMapper.mapLinks(dependency.getLinks()));
+		}
+		// Add available versions if present
+		if (dependency.getAvailableVersions() != null && !dependency.getAvailableVersions().isEmpty()) {
+			ArrayNode versionsArray = nodeFactory().arrayNode();
+			for (Dependency.DependencyVersion version : dependency.getAvailableVersions()) {
+				ObjectNode versionNode = nodeFactory().objectNode();
+				versionNode.put("id", version.getId());
+				versionNode.put("name", version.getName());
+				versionNode.put("default", version.isDefault());
+				versionsArray.add(versionNode);
+			}
+			content.set("versions", versionsArray);
+
+			// Add default version as a direct field for convenience
+			if (dependency.getDefaultVersion() != null) {
+				content.put("defaultVersion", dependency.getDefaultVersion());
+			}
 		}
 		return content;
 	}
