@@ -130,7 +130,8 @@ public class InitializrMetadata {
 		return this.packageName;
 	}
 
-	/**
+    private final BoilerplateCodeCapability boilerplateCodes = new BoilerplateCodeCapability();
+    /**
 	 * Merge this instance with the specified argument.
 	 * @param other the other instance
 	 */
@@ -149,6 +150,7 @@ public class InitializrMetadata {
 		this.artifactId.merge(other.artifactId);
 		this.version.merge(other.version);
 		this.packageName.merge(other.packageName);
+        this.boilerplateCodes.merge(other.boilerplateCodes.getContent());
 	}
 
 	/**
@@ -202,6 +204,9 @@ public class InitializrMetadata {
 			}
 		}
 	}
+    public BoilerplateCodeCapability getBoilerplateCodes() {
+        return this.boilerplateCodes;
+    }
 
 	/**
 	 * Update the available Spring Boot versions with the specified capabilities.

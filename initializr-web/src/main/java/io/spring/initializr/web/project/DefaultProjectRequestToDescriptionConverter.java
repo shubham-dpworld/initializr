@@ -105,7 +105,7 @@ public class DefaultProjectRequestToDescriptionConverter
 		Version platformVersion = getPlatformVersion(request, metadata);
 		List<Dependency> resolvedDependencies = getResolvedDependencies(request, platformVersion, metadata);
 		validateDependencyRange(platformVersion, resolvedDependencies);
-
+        request.getBoilerplateCode().forEach(description::addBoilerplateCode);
 		description.setApplicationName(request.getApplicationName());
 		description.setArtifactId(cleanInputValue(request.getArtifactId()));
 		description.setBaseDirectory(request.getBaseDir());

@@ -1,2 +1,2 @@
 io.spring.initializr.generator.project.ProjectGenerationConfiguration=\
-io.spring.initializr.generator.project.contributor.dpw.SampleContributorConfiguration
+io.spring.initializr.generator.project.contributor.dpw.TemplateContributorConfiguration

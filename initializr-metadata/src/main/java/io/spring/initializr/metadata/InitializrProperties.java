@@ -110,6 +110,12 @@ public class InitializrProperties extends InitializrConfiguration {
 	@JsonIgnore
 	private final SimpleElement packageName = new SimpleElement(null);
 
+    @JsonIgnore
+    private final List<BoilerplateCode> boilerplateCodes = new ArrayList<>();
+
+    public List<BoilerplateCode> getBoilerplateCodes() {
+        return this.boilerplateCodes;
+    }
 	public List<DependencyGroup> getDependencies() {
 		return this.dependencies;
 	}

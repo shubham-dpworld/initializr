@@ -177,7 +177,8 @@ public class InitializrMetadataBuilder {
 			metadata.getJavaVersions().merge(this.properties.getJavaVersions());
 			metadata.getLanguages().merge(this.properties.getLanguages());
 			metadata.getConfigurationFileFormats().merge(this.properties.getConfigurationFileFormats());
-			this.properties.getGroupId().apply(metadata.getGroupId());
+            metadata.getBoilerplateCodes().merge(this.properties.getBoilerplateCodes());
+            this.properties.getGroupId().apply(metadata.getGroupId());
 			this.properties.getArtifactId().apply(metadata.getArtifactId());
 			this.properties.getVersion().apply(metadata.getVersion());
 			this.properties.getName().apply(metadata.getName());

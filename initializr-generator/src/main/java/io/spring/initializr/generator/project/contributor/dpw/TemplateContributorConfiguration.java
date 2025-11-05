@@ -16,6 +16,7 @@
 
 package io.spring.initializr.generator.project.contributor.dpw;
 
+import io.spring.initializr.generator.condition.ConditionalOnBoilerplateCode;
 import io.spring.initializr.generator.condition.ConditionalOnRequestedDependency;
 import io.spring.initializr.generator.project.ProjectDescription;
 import io.spring.initializr.generator.project.ProjectGenerationConfiguration;
@@ -32,7 +33,7 @@ import org.springframework.context.annotation.Bean;
  * @author Shubham Sharma
  */
 @ProjectGenerationConfiguration
-public class SampleContributorConfiguration {
+public class TemplateContributorConfiguration {
 
 	// This bean GlobalHelloWorldContributor
 	@Bean
@@ -46,5 +47,24 @@ public class SampleContributorConfiguration {
 	public DpwCoreContributor dpwCoreContributor(ProjectDescription description) {
 		return new DpwCoreContributor(description);
 	}
+
+    @Bean
+    @ConditionalOnBoilerplateCode("get-template")
+    public BoilerplateCodeContributor getTemplateBoilerplateContributor(ProjectDescription description) {
+        return new BoilerplateCodeContributor(
+                "classpath:templates/boilerplates/document-service/get-template",
+                "src/main/java/#{packageName}/integration/documentservice",
+                description
+        );
+    }
+
+//    @Bean
+//    @ConditionalOnBoilerplateCode("mail-merge")
+//    public BoilerplateCodeContributor mailMergeBoilerplateContributor() {
+//        return new BoilerplateCodeContributor(
+//                "classpath:templates/boilerplates/document-service/mail-merge",
+//                "src/main/java/#{packageName}/integration/documentservice"
+//        );
+//    }
 
 }

@@ -16,9 +16,7 @@
 
 package io.spring.initializr.generator.project;
 
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
+import java.util.*;
 
 import io.spring.initializr.generator.buildsystem.BuildSystem;
 import io.spring.initializr.generator.buildsystem.Dependency;
@@ -64,7 +62,10 @@ public class MutableProjectDescription implements ProjectDescription {
 
 	private String baseDirectory;
 
-	/**
+    private final List<String> requestedBoilerplateCodes = new ArrayList<>();
+
+
+    /**
 	 * Creates a new instance.
 	 */
 	public MutableProjectDescription() {
@@ -90,6 +91,15 @@ public class MutableProjectDescription implements ProjectDescription {
 		this.packageName = source.getPackageName();
 		this.baseDirectory = source.getBaseDirectory();
 	}
+
+
+    public List<String> getRequestedBoilerplateCodes() {
+        return this.requestedBoilerplateCodes;
+    }
+
+    public void addBoilerplateCode(String id) {
+        this.requestedBoilerplateCodes.add(id);
+    }
 
 	@Override
 	public MutableProjectDescription createCopy() {

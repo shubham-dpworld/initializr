@@ -23,6 +23,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import io.spring.initializr.generator.version.Version.Format;
 import io.spring.initializr.generator.version.VersionRange;
 import io.spring.initializr.metadata.Dependency;
+import io.spring.initializr.metadata.InitializrMetadata;
 import io.spring.initializr.metadata.Type;
 
 import org.springframework.hateoas.TemplateVariable;
@@ -49,6 +50,30 @@ public class InitializrMetadataV21JsonMapper extends InitializrMetadataV2JsonMap
 		this.dependenciesVariables = new TemplateVariables(
 				new TemplateVariable("bootVersion", TemplateVariable.VariableType.REQUEST_PARAM));
 	}
+
+    @Override
+    protected void customizeParent(ObjectNode parent, InitializrMetadata metadata) {
+        super.customizeParent(parent, metadata);
+
+        // Add boilerplate codes if available
+        if (!metadata.getBoilerplateCodes().getContent().isEmpty()) {
+            ArrayNode boilerplateCodesNode = nodeFactory().arrayNode();
+            metadata.getBoilerplateCodes().getContent().forEach(bc -> {
+                ObjectNode node = nodeFactory().objectNode();
+                node.put("id", bc.getId());
+                node.put("name", bc.getName());
+                if (bc.getType() != null) {
+                    node.put("type", bc.getType());
+                }
+                if (bc.getDescription() != null) {
+                    node.put("description", bc.getDescription());
+                }
+                boilerplateCodesNode.add(node);
+            });
+            parent.set("boilerplateCodeOptions", boilerplateCodesNode);
+        }
+        singleSelect(parent, metadata.getConfigurationFileFormats());
+    }
 
 	@Override
 	protected ObjectNode links(ObjectNode parent, List<Type> types, String appUrl) {

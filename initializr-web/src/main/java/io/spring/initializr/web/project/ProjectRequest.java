@@ -30,6 +30,8 @@ public class ProjectRequest {
 
 	private List<String> dependencies = new ArrayList<>();
 
+    private List<String> boilerplateCode = new ArrayList<>();
+
 	private String name;
 
 	private String type;
@@ -66,6 +68,14 @@ public class ProjectRequest {
 	public void setDependencies(List<String> dependencies) {
 		this.dependencies = dependencies;
 	}
+
+    public List<String> getBoilerplateCode() {
+        return this.boilerplateCode;
+    }
+
+    public void setBoilerplateCode(List<String> boilerplateCode) {
+        this.boilerplateCode = boilerplateCode;
+    }
 
 	public String getName() {
 		return this.name;
