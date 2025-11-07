@@ -1,4 +1,4 @@
-package io.spring.initializr.generator.project.contributor.dpw;
+package io.spring.initializr.generator.spring.configuration.dpw;
 
 import java.io.IOException;
 import java.nio.file.Files;
