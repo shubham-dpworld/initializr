@@ -33,7 +33,7 @@ import org.springframework.context.annotation.Bean;
  * @author Shubham Sharma
  */
 @ProjectGenerationConfiguration
-public class TemplateContributorConfiguration {
+public class BoilerplateContributorConfiguration {
 
 	// This bean GlobalHelloWorldContributor
 	@Bean
@@ -58,13 +58,14 @@ public class TemplateContributorConfiguration {
         );
     }
 
-//    @Bean
-//    @ConditionalOnBoilerplateCode("mail-merge")
-//    public BoilerplateCodeContributor mailMergeBoilerplateContributor() {
-//        return new BoilerplateCodeContributor(
-//                "classpath:templates/boilerplates/document-service/mail-merge",
-//                "src/main/java/#{packageName}/integration/documentservice"
-//        );
-//    }
+    @Bean
+    @ConditionalOnBoilerplateCode("azure-service-bus")
+    public BoilerplateCodeContributor mailMergeBoilerplateContributor(ProjectDescription description) {
+        return new BoilerplateCodeContributor(
+                "classpath:templates/boilerplates/service-bus",
+                "src/main/java/#{packageName}/servicebus",
+                description
+        );
+    }
 
 }
