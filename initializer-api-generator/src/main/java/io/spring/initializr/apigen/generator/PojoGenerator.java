@@ -39,6 +39,9 @@ public class PojoGenerator {
 		Map<String, String> generatedClasses = new HashMap<>();
 
 		try {
+            if (jsonString != null) {
+                jsonString = jsonString.replace("\\\"", "\"");
+            }
 			JsonNode rootNode = objectMapper.readTree(jsonString);
 
 			// Generate main class
@@ -103,6 +106,9 @@ public class PojoGenerator {
 			if (node.size() > 0) {
 				JsonNode firstElement = node.get(0);
 				TypeName elementType = determineFieldType(firstElement, fieldName, packageName, generatedClasses);
+                if (elementType.isPrimitive()) {
+                    elementType = elementType.box();
+                }
 				return ParameterizedTypeName.get(ClassName.get(List.class), elementType);
 			}
 			return ParameterizedTypeName.get(ClassName.get(List.class), ClassName.get(Object.class));

@@ -17,27 +17,35 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class ServiceGenerator {
 
-	public String generateServiceClass(String integrationName, ParsedCurl parsedCurl, String basePackage,
-			String responseClassName, String requestClassName) {
+    public String generateServiceClass(String integrationName, ParsedCurl parsedCurl, String basePackage,
+                                       String responseClassName, String requestClassName) {
 
-		String serviceName = capitalize(integrationName) + "IntegrationService";
-		String configPrefix = toSnakeCase(integrationName).replace("_", ".");
+        String serviceName = capitalize(integrationName) + "IntegrationService";
+        String configPrefix = toSnakeCase(integrationName).replace("_", ".");
 
-		TypeSpec serviceClass = TypeSpec.classBuilder(serviceName)
-			.addModifiers(Modifier.PUBLIC)
-			.addAnnotation(Service.class)
-			.addAnnotation(Slf4j.class)
-			.addAnnotation(RequiredArgsConstructor.class)
-			.addField(createRestTemplateField())
-			.addField(createBaseUrlField(configPrefix))
-			.addField(createAuthField(configPrefix, parsedCurl))
-			.addMethod(createServiceMethod(parsedCurl, responseClassName, requestClassName, basePackage))
-			.build();
+        TypeSpec.Builder serviceClassBuilder = TypeSpec.classBuilder(serviceName)
+                .addModifiers(Modifier.PUBLIC)
+                .addAnnotation(Service.class)
+                .addAnnotation(Slf4j.class)
+                .addAnnotation(RequiredArgsConstructor.class)
+                .addField(createRestTemplateField())
+                .addField(createBaseUrlField(configPrefix));
 
-		JavaFile javaFile = JavaFile.builder(basePackage, serviceClass).indent("    ").build();
+        // Only add auth field if not null
+        FieldSpec authField = createAuthField(configPrefix, parsedCurl);
+        if (authField != null) {
+            serviceClassBuilder.addField(authField);
+        }
 
-		return javaFile.toString();
-	}
+        // Add service method
+        serviceClassBuilder.addMethod(createServiceMethod(parsedCurl, responseClassName, requestClassName, basePackage));
+
+        JavaFile javaFile = JavaFile.builder(basePackage, serviceClassBuilder.build())
+                .indent("    ")
+                .build();
+
+        return javaFile.toString();
+    }
 
 	private FieldSpec createRestTemplateField() {
 		return FieldSpec.builder(RestTemplate.class, "restTemplate")

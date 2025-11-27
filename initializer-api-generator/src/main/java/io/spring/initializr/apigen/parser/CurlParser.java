@@ -124,19 +124,22 @@ public class CurlParser {
 		return headers;
 	}
 
-	private String extractBody(String curl) {
-		// Match -d or --data
-		Pattern pattern = Pattern.compile("(?:-d|--data)\\s+['\"](.+?)['\"]");
-		Matcher matcher = pattern.matcher(curl);
+    private String extractBody(String curl) {
+        Pattern pattern = Pattern.compile("(?:-d|--data|--data-raw|--data-binary)\\s+(['\"])(.*?)\\1", Pattern.DOTALL);
+        Matcher matcher = pattern.matcher(curl);
 
-		if (matcher.find()) {
-			return matcher.group(1);
-		}
+        if (matcher.find()) {
+            String body = matcher.group(2).trim();
+            log.debug("Extracted body raw: {}", body);
+            return body;
+        }
 
-		return null;
-	}
+        return null;
+    }
 
-	private AuthType detectAuthType(Map<String, String> headers) {
+
+
+    private AuthType detectAuthType(Map<String, String> headers) {
 		for (Map.Entry<String, String> entry : headers.entrySet()) {
 			String key = entry.getKey().toLowerCase();
 			String value = entry.getValue();
