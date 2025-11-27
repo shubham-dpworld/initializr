@@ -54,7 +54,8 @@
 		<module>initializr-service-sample</module>
 		<module>initializr-version-resolver</module>
 		<module>initializr-web</module>
-	</modules>
+        <module>initializer-api-generator</module>
+    </modules>
 
 	<build>
 		<plugins>

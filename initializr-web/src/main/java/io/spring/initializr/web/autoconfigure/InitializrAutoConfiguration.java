@@ -24,6 +24,8 @@ import javax.cache.configuration.MutableConfiguration;
 import javax.cache.expiry.CreatedExpiryPolicy;
 import javax.cache.expiry.Duration;
 
+import io.spring.initializr.apigen.service.ApiGenerationService;
+import io.spring.initializr.apigen.service.IntegrationPackagingService;
 import io.spring.initializr.generator.io.IndentingWriterFactory;
 import io.spring.initializr.generator.io.SimpleIndentStrategy;
 import io.spring.initializr.generator.io.template.MustacheTemplateRenderer;
@@ -34,11 +36,7 @@ import io.spring.initializr.metadata.InitializrMetadata;
 import io.spring.initializr.metadata.InitializrMetadataBuilder;
 import io.spring.initializr.metadata.InitializrMetadataProvider;
 import io.spring.initializr.metadata.InitializrProperties;
-import io.spring.initializr.web.controller.CommandLineMetadataController;
-import io.spring.initializr.web.controller.DefaultProjectGenerationController;
-import io.spring.initializr.web.controller.ProjectGenerationController;
-import io.spring.initializr.web.controller.ProjectMetadataController;
-import io.spring.initializr.web.controller.SpringCliDistributionController;
+import io.spring.initializr.web.controller.*;
 import io.spring.initializr.web.project.DefaultProjectRequestPlatformVersionTransformer;
 import io.spring.initializr.web.project.DefaultProjectRequestToDescriptionConverter;
 import io.spring.initializr.web.project.ProjectGenerationInvoker;
@@ -63,6 +61,7 @@ import org.springframework.cache.CacheManager;
 import org.springframework.cache.support.NoOpCache;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
 import org.springframework.core.env.Environment;
@@ -76,6 +75,7 @@ import org.springframework.core.env.Environment;
  */
 @AutoConfiguration(after = { JacksonAutoConfiguration.class, RestTemplateAutoConfiguration.class })
 @EnableConfigurationProperties(InitializrProperties.class)
+// @ComponentScan(basePackages = "io.spring.initializr.apigen.service")  // Add this
 public class InitializrAutoConfiguration {
 
 	@Bean
@@ -169,6 +169,13 @@ public class InitializrAutoConfiguration {
 			return new SpringCliDistributionController(metadataProvider);
 		}
 
+        @Bean
+        @ConditionalOnMissingBean
+        ApiGenerationController apiGenerationController(
+                ApiGenerationService generationService,
+                IntegrationPackagingService packagingService) {
+            return new ApiGenerationController(generationService, packagingService);
+        }
 		@Bean
 		InitializrModule InitializrJacksonModule() {
 			return new InitializrModule();

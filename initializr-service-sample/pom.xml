@@ -30,7 +30,11 @@
 			<groupId>io.spring.initializr</groupId>
 			<artifactId>initializr-generator-spring</artifactId>
 		</dependency>
-
+        <dependency>
+            <groupId>io.spring.initializr</groupId>
+            <artifactId>initializer-api-generator</artifactId>
+            <version>${project.version}</version>
+        </dependency>
         <dependency>
             <groupId>io.spring.initializr</groupId>
             <artifactId>initializr-generator</artifactId>

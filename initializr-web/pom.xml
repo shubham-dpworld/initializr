@@ -25,6 +25,11 @@
 			<groupId>io.spring.initializr</groupId>
 			<artifactId>initializr-generator</artifactId>
 		</dependency>
+        <dependency>
+            <groupId>io.spring.initializr</groupId>
+            <artifactId>initializer-api-generator</artifactId>
+            <version>${project.version}</version>
+        </dependency>
 		<dependency>
 			<groupId>io.spring.initializr</groupId>
 			<artifactId>initializr-metadata</artifactId>
@@ -114,7 +119,11 @@
 			<artifactId>jsonassert</artifactId>
 			<scope>test</scope>
 		</dependency>
-	</dependencies>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+        </dependency>
+    </dependencies>
 
 	<build>
 		<plugins>
