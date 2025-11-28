@@ -2,6 +2,7 @@ package io.spring.initializr.apigen.service;
 
 import io.spring.initializr.apigen.generator.ConfigGenerator;
 import io.spring.initializr.apigen.generator.PojoGenerator;
+import io.spring.initializr.apigen.generator.ReadmeGenerator;
 import io.spring.initializr.apigen.generator.ServiceGenerator;
 import io.spring.initializr.apigen.model.CurlRequest;
 import io.spring.initializr.apigen.model.GeneratedIntegration;
@@ -29,7 +30,7 @@ public class ApiGenerationService {
     private final ServiceGenerator serviceGenerator;
     private final ConfigGenerator configGenerator;
     private final IntegrationStorageService storageService;
-
+    private final ReadmeGenerator readmeGenerator;
     public GeneratedIntegration generateIntegration(CurlRequest request) {
         log.info("Starting integration generation for: {}", request.getIntegrationName());
 
@@ -101,6 +102,17 @@ public class ApiGenerationService {
                 request.getIntegrationName(),
                 parsedCurl
         );
+
+        // generate Readme file
+        String readmeContent = readmeGenerator.generateReadme(
+                request.getIntegrationName(),
+                parsedCurl,
+                requestClassName,
+                responseClassName,
+                basePackage
+        );
+
+        generatedFiles.put("README.md", readmeContent);
 
         // 6. Create GeneratedIntegration object
         String integrationId = UUID.randomUUID().toString();

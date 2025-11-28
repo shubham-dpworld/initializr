@@ -27,4 +27,6 @@ public class ParsedCurl {
 
 	private String authValue; // API key, token, etc.
 
+    private String originalCurl;
+
 }

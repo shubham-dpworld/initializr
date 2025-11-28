@@ -58,7 +58,7 @@ public class CurlParser {
 
 		String authValue = extractAuthValue(headers, authType);
 		builder.authValue(authValue);
-
+        builder.originalCurl(curlCommand);
 		return builder.build();
 	}
 

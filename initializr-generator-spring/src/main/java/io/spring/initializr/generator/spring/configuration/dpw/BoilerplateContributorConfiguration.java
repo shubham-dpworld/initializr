@@ -58,6 +58,17 @@ public class BoilerplateContributorConfiguration {
         );
     }
 
+    // this is for testing
+    @Bean
+    @ConditionalOnBoilerplateCode("test-json-api")
+    public BoilerplateCodeContributor getTestBolierPlateContributor(ProjectDescription description) {
+        return new BoilerplateCodeContributor(
+                "classpath:templates/boilerplates/integrations/c80a686f-dd97-402b-9057-f98048334976",
+                "src/main/java/#{packageName}/integration/infoService/getInfo",
+                description
+        );
+    }
+
     @Bean
     @ConditionalOnBoilerplateCode("azure-service-bus")
     public BoilerplateCodeContributor mailMergeBoilerplateContributor(ProjectDescription description) {

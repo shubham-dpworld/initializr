@@ -114,6 +114,20 @@ public class ServiceGenerator {
 		// Add authentication
 		addAuthenticationCode(methodBuilder, parsedCurl);
 
+
+        // Add ALL non-auth headers
+        if (parsedCurl.getHeaders() != null && !parsedCurl.getHeaders().isEmpty()) {
+            for (Map.Entry<String, String> entry : parsedCurl.getHeaders().entrySet()) {
+                String key = entry.getKey();
+                String value = entry.getValue();
+
+                // Skip Authorization header (handled earlier)
+                if (!key.equalsIgnoreCase("authorization")) {
+                    methodBuilder.addStatement("headers.set($S, $S)", key, value);
+                }
+            }
+        }
+
 		// Create request entity
 		if (hasRequestBody && requestClassName != null) {
 			ClassName requestClass = ClassName.get(basePackage, requestClassName);
